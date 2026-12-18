@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abid Mohammed, DevOps</title>
+<meta name="description" content="Abid Mohammed, junior cloud and DevOps engineer in Fes, Morocco, studying at 1337 (42 Network). Linux system administration, Bash scripting, Docker, CI/CD, Nginx and ELK. Projects: SyncSpace, Inception, Born2beroot.">
+<meta name="theme-color" content="#12213c">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/bodoni-moda@5.3.1/standard.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/bodoni-moda@5.3.1/standard-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/atkinson-hyperlegible-next@5.3.1/index.css">
+<style>
+  :root {
+    --deep: #0a1222;        /* deep night blue */
+    --raised: #162641;
+    --seam: #2c3d5c;
+    --bone: #f3ece3;
+    --ash: #aab4c8;
+    --amber: #f5934a;       /* sunset orange */
+    --amber-dim: rgba(245, 147, 74, 0.18);
+    --blue: #3d6fc0;
+    --display: "Bodoni Moda Variable", "Bodoni 72", Didot, Georgia, serif;
+    --body: "Atkinson Hyperlegible Next Variable", "Atkinson Hyperlegible", system-ui, sans-serif;
+    --gutter: clamp(1.25rem, 5vw, 4.5rem);
+    --rail-space: 0px;
+  }
+  @media (min-width: 960px) { :root { --rail-space: 10.5rem; } }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; background: var(--deep); }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: transparent;
+    color: var(--bone);
+    font-family: var(--body);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--amber); outline-offset: 4px; border-radius: 4px; }
+  .skip { position: absolute; left: -999px; top: 1rem; background: var(--amber); color: var(--deep); padding: .5rem 1rem; z-index: 50; }
+  .skip:focus { left: 1rem; }
+
+  /* ---------- Sky: orange and blue, the glow sinks as you go deeper ---------- */
+  .sky {
+    position: fixed; inset: 0; z-index: -2; pointer-events: none;
+    background:
+      radial-gradient(55% 48% at var(--sun-x, 80%) var(--sun-y, 6%), rgba(245, 140, 60, var(--sun-a, .55)), rgba(245, 140, 60, 0) 72%),
+      radial-gradient(48% 42% at 8% 28%, rgba(61, 111, 192, .5), rgba(61, 111, 192, 0) 72%),
+      radial-gradient(40% 35% at 92% 70%, rgba(61, 111, 192, .28), rgba(61, 111, 192, 0) 72%),
+      linear-gradient(165deg, #1b2f55 0%, #12213c 42%, #0a1222 100%);
+  }
+
+  /* ---------- Depth rail ---------- */
+  .rail {
+    position: fixed; top: 50%; right: 2.25rem; transform: translateY(-50%);
+    z-index: 20; display: none;
+  }
+  @media (min-width: 960px) { .rail { display: block; } }
+  .rail ol { list-style: none; margin: 0; padding: 0 1.1rem 0 0; position: relative; display: grid; gap: 2.4rem; }
+  .rail ol::after { content: ""; position: absolute; top: .5rem; bottom: .5rem; right: 0; width: 1px; background: var(--seam); }
+  .rail a {
+    display: grid; justify-items: end; text-decoration: none; color: var(--ash);
+    font-size: .8125rem; line-height: 1.25; position: relative; transition: color .25s;
+  }
+  .rail a .d { font-family: var(--display); font-weight: 600; font-size: 1.05rem; }
+  .rail a::after {
+    content: ""; position: absolute; right: -1.1rem; top: .55rem; width: .55rem; height: 1px; background: var(--seam);
+  }
+  .rail a:hover, .rail a[aria-current="true"] { color: var(--bone); }
+  .rail a[aria-current="true"]::after { background: var(--amber); width: .8rem; }
+  .rail .marker {
+    position: absolute; right: -4px; top: 0; width: 9px; height: 9px; border-radius: 50%;
+    background: var(--amber); box-shadow: 0 0 0 4px var(--amber-dim), 0 0 18px rgba(245,147,74,.6);
+    will-change: transform;
+  }
+  .progress { position: fixed; inset: 0 0 auto 0; height: 2px; background: var(--amber); transform-origin: 0 50%; transform: scaleX(0); z-index: 30; }
+  @media (min-width: 960px) { .progress { display: none; } }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative; min-height: 100svh; display: grid; align-content: end; grid-template-columns: minmax(0, 1fr);
+    padding: 6rem var(--gutter) clamp(2.5rem, 8vh, 5rem); overflow: hidden; isolation: isolate;
+  }
+  .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+  .hero::after {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: linear-gradient(to top, rgba(10,18,34,.86) 0%, rgba(10,18,34,.55) 42%, rgba(10,18,34,0) 72%);
+  }
+  .hero h1 {
+    margin: 0; font-family: var(--display); font-weight: 500;
+    font-size: clamp(2.6rem, 6.2vw, 5.75rem); line-height: 1.02; letter-spacing: -0.012em;
+    margin-left: -0.03em;
+  }
+  .hero .lede {
+    margin: 1.1rem 0 0; max-width: 32ch; font-family: var(--display); font-style: italic;
+    font-weight: 400; font-size: clamp(1.3rem, 2.2vw, 1.85rem); line-height: 1.3;
+  }
+  .hero .sub { margin: 1rem 0 0; max-width: 52ch; color: var(--ash); }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; gap: .5rem; padding: .8rem 1.3rem; border-radius: 999px;
+    text-decoration: none; font-weight: 600; font-size: 1rem; border: 1px solid var(--seam);
+    transition: background-color .2s, border-color .2s, color .2s;
+  }
+  .btn.primary { background: var(--amber); color: #1d1106; border-color: var(--amber); }
+  .btn.primary:hover { background: #ffab6b; }
+  .btn.ghost:hover { border-color: var(--bone); }
+  .down {
+    margin-left: auto; color: var(--ash); text-decoration: none; font-size: .95rem;
+    display: inline-flex; align-items: center; gap: .6rem;
+  }
+  .down:hover { color: var(--bone); }
+  .down svg { animation: bob 2.4s ease-in-out infinite; }
+  @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+  @media (max-width: 640px) { .down { margin-left: 0; width: 100%; margin-top: .5rem; } }
+
+  /* ---------- Levels ---------- */
+  main { padding-right: var(--rail-space); }
+  .level {
+    padding: clamp(5rem, 14vh, 9rem) var(--gutter);
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem 4rem;
+    max-width: 1320px;
+  }
+  @media (min-width: 1040px) {
+    .level { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); align-items: start; }
+    .level > header { grid-column: 1 / -1; }
+    .level figure { position: sticky; top: 12vh; }
+  }
+  .level > header { display: grid; gap: .25rem; }
+  .depth {
+    display: flex; align-items: baseline; gap: 1rem; color: var(--ash); margin: 0;
+  }
+  .depth .n {
+    font-family: var(--display); font-weight: 500; font-size: clamp(2.6rem, 5vw, 4.25rem);
+    font-variation-settings: "opsz" 11; /* sturdier hairlines so the minus sign stays visible */
+    line-height: .9; color: #8197bd;
+  }
+  .depth .what { font-size: 1.05rem; }
+  .level h2 {
+    margin: .5rem 0 0; font-family: var(--display); font-weight: 500; line-height: 1.04;
+    font-size: clamp(2.1rem, 4.6vw, 4.25rem); letter-spacing: -0.01em;
+  }
+  .level > header { grid-template-columns: minmax(0, 1fr); }
+  /* names get heavier the deeper you go */
+  #syncspace h2 { font-weight: 500; }
+  #inception h2 { font-weight: 600; }
+  #born2beroot h2 { font-weight: 700; }
+  #bedrock h2 { font-weight: 800; }
+
+  .intro { margin: 0 0 2rem; font-size: 1.25rem; line-height: 1.5; max-width: 40ch; }
+  .facts { margin: 0; display: grid; gap: 1.35rem; max-width: 58ch; }
+  .facts div { padding-left: 1.1rem; border-left: 1px solid var(--seam); }
+  .facts dt { font-weight: 700; }
+  .facts dd { margin: .15rem 0 0; color: var(--ash); }
+  .facts code, .intro code {
+    font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: .88em;
+    background: var(--raised); padding: .1em .35em; border-radius: 4px; color: var(--bone);
+  }
+  .repo { display: inline-block; margin-top: 2rem; font-weight: 600; text-underline-offset: .25em; text-decoration-color: var(--amber); text-decoration-thickness: 2px; }
+  .repo:hover { color: var(--amber); }
+
+  figure { margin: 0; }
+  figcaption { color: var(--ash); font-size: .9rem; margin-top: .9rem; max-width: 52ch; }
+  .diagram { width: 100%; height: auto; display: block; }
+  .diagram .node rect { fill: var(--raised); stroke: var(--seam); }
+  .diagram .node.gate rect { stroke: var(--amber); }
+  .diagram text { fill: var(--bone); font-family: var(--body); font-size: 14px; }
+  .diagram text.minor { fill: var(--ash); font-size: 12px; }
+  .diagram .wire { stroke: var(--seam); stroke-width: 1.5; fill: none; }
+  .diagram .zone { fill: none; stroke: var(--ash); stroke-opacity: .5; stroke-dasharray: 4 5; }
+  .diagram .packet { fill: var(--amber); }
+  .diagram .blocked { fill: #e86a5b; }
+  .diagram .deny { fill: #e86a5b; font-weight: 700; font-size: 13px; }
+
+  /* Born2beroot disk */
+  .disk { display: grid; gap: .6rem; }
+  .disk .bar { display: flex; gap: 6px; height: 5.5rem; }
+  .seg {
+    position: relative; border-radius: 8px; background: var(--raised); border: 1px solid var(--seam);
+    display: grid; align-content: end; padding: .6rem .7rem; overflow: hidden; min-width: 0;
+  }
+  .seg span { position: relative; font-size: .85rem; line-height: 1.2; }
+  .seg small { display: block; color: var(--ash); font-size: .75rem; }
+  .seg::before {
+    content: ""; position: absolute; inset: 0; background: var(--amber-dim);
+    transform: scaleX(0); transform-origin: 0 50%; transition: transform .9s cubic-bezier(.2,.7,.2,1);
+  }
+  .luks {
+    flex: 1; display: flex; gap: 6px; padding: 6px; border-radius: 11px;
+    border: 1px dashed var(--amber); position: relative;
+  }
+  .luks .seg { flex: var(--w); }
+  .boot { flex: 0 0 15%; }
+  .disk .labels { display: flex; justify-content: space-between; color: var(--ash); font-size: .85rem; gap: 1rem; }
+  .disk.on .seg::before { transform: scaleX(1); }
+  .disk.on .luks .seg:nth-child(1)::before { transition-delay: .25s; }
+  .disk.on .luks .seg:nth-child(2)::before { transition-delay: .5s; }
+  .disk.on .luks .seg:nth-child(3)::before { transition-delay: .75s; }
+  @media (prefers-reduced-motion: reduce) { .seg::before { transition: none; } }
+
+  /* ---------- Bedrock ---------- */
+  .bedrock-zone { position: relative; isolation: isolate; }
+
+  #bedrock { padding-bottom: 6rem; }
+  .bio p { margin: 0 0 1.1rem; max-width: 58ch; }
+  .bio p:first-child { font-size: 1.25rem; line-height: 1.5; max-width: 44ch; }
+  .stack { display: grid; gap: 1.1rem; margin: 0; }
+  .stack div { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; padding-top: 1.1rem; border-top: 1px solid var(--seam); }
+  .stack dt { color: var(--ash); }
+  .stack dd { margin: 0; }
+  @media (max-width: 520px) { .stack div { grid-template-columns: 1fr; gap: .25rem; } }
+  footer { padding: 2rem var(--gutter) 3rem; color: var(--ash); font-size: .9rem; border-top: 1px solid var(--seam); }
+</style>
+</head>
+<body>
+<a class="skip" href="#syncspace">Skip to projects</a>
+<div class="sky" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"></div>
+
+<nav class="rail" aria-label="Layers of this page">
+  <ol>
+    <li><a href="#top"><span class="d">0</span>Surface</a></li>
+    <li><a href="#syncspace"><span class="d">−1</span>Platform</a></li>
+    <li><a href="#inception"><span class="d">−2</span>Containers</a></li>
+    <li><a href="#born2beroot"><span class="d">−3</span>Machine</a></li>
+    <li><a href="#bedrock"><span class="d">∞</span>Bedrock</a></li>
+  </ol>
+  <span class="marker" aria-hidden="true"></span>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="tunnel" aria-hidden="true"></canvas>
+  <h1 id="name">Abid Mohammed</h1>
+  <p class="lede">I build and run the layers that software sits on: servers, containers, pipelines.</p>
+  <p class="sub">Junior cloud and DevOps engineer based in Fes, Morocco, studying at 1337 (42 Network). I work hands-on with Linux administration, Bash scripting, Docker and CI/CD. Each layer below is a project I built. Scroll down to go through them.</p>
+  <div class="actions">
+    <a class="btn primary" data-link="email" href="mailto:med039abid@gmail.com">Email me</a>
+    <a class="btn ghost" data-link="github" href="https://github.com/mohammedabid2000">GitHub</a>
+    <a class="btn ghost" data-link="linkedin" href="https://www.linkedin.com/in/mohammed-abid-devops">LinkedIn</a>
+    <a class="down" href="#syncspace">
+      Go one layer down
+      <svg width="14" height="18" viewBox="0 0 14 18" aria-hidden="true"><path d="M7 1v15M1 10l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+    </a>
+  </div>
+</header>
+
+<main>
+  <!-- −1 SyncSpace -->
+  <section class="level" id="syncspace" aria-labelledby="h-sync">
+    <header>
+      <p class="depth"><span class="n" aria-hidden="true">−1</span><span class="what">The platform</span></p>
+      <h2 id="h-sync">SyncSpace</h2>
+    </header>
+    <div>
+      <p class="intro">A watch-together app: friends open a room, a fresh Firefox starts in its own container, and everyone browses and chats in sync. We built it as a team of five developers, and I was the DevOps engineer, in charge of everything it runs on.</p>
+      <dl class="facts">
+        <div><dt>One front door</dt><dd>Nginx ends TLS and routes the REST API, WebSockets and the React frontend. ModSecurity with the OWASP rule set blocks XSS and SQL injection before they reach the app.</dd></div>
+        <div><dt>Network isolation</dt><dd>The database sits on an internal network, published ports are bound to localhost, and the orchestrator reaches Docker only through a restricted socket proxy.</dd></div>
+        <div><dt>Centralized logging</dt><dd>Nginx and WAF logs flow through Filebeat and Logstash into Elasticsearch, with Kibana for searching them. Prometheus and Grafana track the containers.</dd></div>
+        <div><dt>CI on every push</dt><dd>GitHub Actions checks the Compose file, builds and unit-tests each service, builds the images and scans them with Trivy.</dd></div>
+        <div><dt>One-command deploy</dt><dd><code>make</code> brings up all 24 services in the right order, with healthchecks gating each step and database migrations running automatically.</dd></div>
+      </dl>
+      <a class="repo" data-link="syncspace" href="https://github.com/mohammedabid2000/SyncSpace">Read the SyncSpace code</a>
+    </div>
+    <figure>
+      <svg class="diagram" id="sync-diagram" viewBox="0 0 560 456" role="img" aria-labelledby="sync-title">
+        <title id="sync-title">SyncSpace request flow: the browser reaches the Nginx gateway, which routes to the frontend, auth service and backend. Auth and backend use PostgreSQL on an internal network. The backend asks the orchestrator to start one Firefox container per room. A malicious request is blocked at the gateway with a 403.</title>
+        <!-- wires -->
+        <path class="wire" d="M280 50 V90"/>
+        <path class="wire" d="M215 146 L95 200"/>
+        <path class="wire" d="M280 146 V200"/>
+        <path class="wire" d="M345 146 L470 200"/>
+        <path class="wire" d="M350 232 L400 312"/>
+        <path class="wire" d="M470 244 V300"/>
+        <path class="wire" d="M430 244 L330 300"/>
+        <path class="wire" d="M280 344 V390"/>
+        <!-- zones -->
+        <rect class="zone" x="388" y="286" width="164" height="72" rx="12"/>
+        <text class="minor" x="396" y="378">internal network</text>
+        <rect class="zone" x="12" y="282" width="180" height="152" rx="12"/>
+        <!-- packets (drawn under nodes so they pass "through" them) -->
+        <path id="p1" d="M280 30 V146 L95 222" fill="none"/>
+        <path id="p2" d="M280 30 V222 L470 322" fill="none"/>
+        <path id="p3" d="M280 30 V146 L470 222 L280 322 V412" fill="none"/>
+        <path id="p4" d="M280 30 V88" fill="none"/>
+        <circle class="packet" r="5"><animateMotion dur="2.6s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.75;1" calcMode="linear"><mpath href="#p1"/></animateMotion></circle>
+        <circle class="packet" r="5"><animateMotion dur="3.4s" begin="0.9s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.8;1" calcMode="linear"><mpath href="#p2"/></animateMotion></circle>
+        <circle class="packet" r="5"><animateMotion dur="4.6s" begin="1.7s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.85;1" calcMode="linear"><mpath href="#p3"/></animateMotion></circle>
+        <circle class="blocked" r="5">
+          <animateMotion dur="4s" begin="2.4s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.3;1" calcMode="linear"><mpath href="#p4"/></animateMotion>
+          <animate attributeName="opacity" dur="4s" begin="2.4s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;.3;.45;1"/>
+        </circle>
+        <text class="deny" x="418" y="104" opacity="0">403 blocked
+          <animate attributeName="opacity" dur="4s" begin="2.4s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;.28;.34;.7;1"/>
+        </text>
+        <!-- nodes -->
+        <g class="node"><rect x="210" y="10" width="140" height="40" rx="10"/><text x="280" y="35" text-anchor="middle">Browser</text></g>
+        <g class="node gate"><rect x="150" y="90" width="260" height="56" rx="12"/><text x="280" y="114" text-anchor="middle">Nginx gateway</text><text class="minor" x="280" y="133" text-anchor="middle">TLS + ModSecurity WAF</text></g>
+        <g class="node"><rect x="20" y="200" width="150" height="44" rx="10"/><text x="95" y="227" text-anchor="middle">React frontend</text></g>
+        <g class="node"><rect x="210" y="200" width="140" height="44" rx="10"/><text x="280" y="227" text-anchor="middle">Auth service</text></g>
+        <g class="node"><rect x="400" y="200" width="140" height="44" rx="10"/><text x="470" y="227" text-anchor="middle">NestJS backend</text></g>
+        <g class="node"><rect x="400" y="300" width="140" height="44" rx="10"/><text x="470" y="327" text-anchor="middle">PostgreSQL</text></g>
+        <g class="node"><rect x="210" y="300" width="140" height="44" rx="10"/><text x="280" y="327" text-anchor="middle">Orchestrator</text></g>
+        <g class="node"><rect x="210" y="390" width="140" height="44" rx="10"/><text x="280" y="417" text-anchor="middle">Firefox per room</text></g>
+        <text x="28" y="312">Watching it all</text>
+        <text class="minor" x="28" y="342">ELK for logs</text>
+        <text class="minor" x="28" y="364">Filebeat, Logstash, Kibana</text>
+        <text class="minor" x="28" y="394">Prometheus and Grafana</text>
+        <text class="minor" x="28" y="414">for metrics</text>
+      </svg>
+      <figcaption>Requests come in through one gateway. Amber packets are real routes in the stack; the red one is an attack the WAF stops.</figcaption>
+    </figure>
+  </section>
+
+  <!-- −2 Inception -->
+  <section class="level" id="inception" aria-labelledby="h-incep">
+    <header>
+      <p class="depth"><span class="n" aria-hidden="true">−2</span><span class="what">The containers</span></p>
+      <h2 id="h-incep">Inception</h2>
+    </header>
+    <div>
+      <p class="intro">A multi-container web platform in Docker Compose: a WordPress site behind NGINX, plus five bonus services, all on one Docker network. Individual project.</p>
+      <dl class="facts">
+        <div><dt>Eight services, my own images</dt><dd>Every image comes from my own Dockerfiles on Debian bookworm-slim or Alpine: NGINX, WordPress with PHP-FPM, MariaDB, Redis, FTP, Adminer, Uptime Kuma and a static site.</dd></div>
+        <div><dt>TLS or nothing</dt><dd>NGINX is the only way into the WordPress site, on port 443, and it only speaks TLS 1.2 and 1.3. WordPress, MariaDB and Redis aren't published to the host at all.</dd></div>
+        <div><dt>Passwords in Docker secrets</dt><dd>Database and admin passwords are mounted as Docker secrets at runtime, never baked into an image or written in the Compose file.</dd></div>
+        <div><dt>Data that survives</dt><dd>Site files and the database live in named volumes, so rebuilding a container loses nothing, and every container restarts on its own after a crash.</dd></div>
+        <div><dt>Run with one command</dt><dd>A Makefile handles building, starting, stopping and cleaning up, and the repo ships with user and developer documentation.</dd></div>
+      </dl>
+      <a class="repo" data-link="inception" href="https://github.com/mohammedabid2000/Inception">See Inception on GitHub</a>
+    </div>
+    <figure>
+      <svg class="diagram" id="incep-diagram" viewBox="0 0 560 384" role="img" aria-labelledby="incep-title">
+        <title id="incep-title">Inception: a visitor connects on port 443 to NGINX, which passes PHP requests to WordPress with PHP-FPM on port 9000. WordPress uses MariaDB on port 3306 and a Redis cache. Adminer, Uptime Kuma, FTP and a static site run alongside on the same Docker network. Site files and database data are kept in named volumes.</title>
+        <rect class="zone" x="96" y="62" width="458" height="232" rx="14"/>
+        <text class="minor" x="110" y="84">docker network: inception</text>
+        <path class="wire" d="M80 130 H110"/>
+        <path class="wire" d="M240 130 H270"/>
+        <path class="wire" d="M400 130 H430"/>
+        <path class="wire" d="M335 160 V188"/>
+        <path class="wire" d="M488 160 V188"/>
+        <path id="ip" d="M40 130 H490" fill="none"/>
+        <path id="ip2" d="M40 130 H335 V207" fill="none"/>
+        <circle class="packet" r="5"><animateMotion dur="3s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.7;1" calcMode="linear"><mpath href="#ip"/></animateMotion></circle>
+        <circle class="packet" r="5"><animateMotion dur="3.2s" begin="1.5s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.7;1" calcMode="linear"><mpath href="#ip2"/></animateMotion></circle>
+        <g class="node"><rect x="6" y="110" width="74" height="40" rx="10"/><text x="43" y="135" text-anchor="middle">Visitor</text></g>
+        <g class="node gate"><rect x="110" y="100" width="130" height="60" rx="12"/><text x="175" y="126" text-anchor="middle">NGINX</text><text class="minor" x="175" y="145" text-anchor="middle">:443 TLS 1.2/1.3</text></g>
+        <g class="node"><rect x="270" y="100" width="130" height="60" rx="12"/><text x="335" y="126" text-anchor="middle">WordPress</text><text class="minor" x="335" y="145" text-anchor="middle">PHP-FPM :9000</text></g>
+        <g class="node"><rect x="430" y="100" width="116" height="60" rx="12"/><text x="488" y="126" text-anchor="middle">MariaDB</text><text class="minor" x="488" y="145" text-anchor="middle">:3306</text></g>
+        <g class="node"><rect x="270" y="188" width="130" height="38" rx="10"/><text x="335" y="212" text-anchor="middle">Redis cache</text></g>
+        <g class="node"><rect x="430" y="188" width="116" height="38" rx="10"/><text x="488" y="212" text-anchor="middle">Adminer</text></g>
+        <g class="node"><rect x="110" y="188" width="130" height="38" rx="10"/><text x="175" y="212" text-anchor="middle">Uptime Kuma</text></g>
+        <g class="node"><rect x="110" y="240" width="130" height="38" rx="10"/><text x="175" y="264" text-anchor="middle">FTP</text></g>
+        <g class="node"><rect x="270" y="240" width="130" height="38" rx="10"/><text x="335" y="264" text-anchor="middle">Static site</text></g>
+        <g class="node"><rect x="110" y="314" width="290" height="38" rx="19"/><text x="255" y="338" text-anchor="middle">Volume: WordPress files</text></g>
+        <g class="node"><rect x="430" y="314" width="116" height="38" rx="19"/><text x="488" y="338" text-anchor="middle">Volume: DB</text></g>
+        <text class="minor" x="110" y="376">Named volumes, kept on the host</text>
+      </svg>
+      <figcaption>The WordPress site is reachable only through NGINX on 443. WordPress, MariaDB and Redis stay internal.</figcaption>
+    </figure>
+  </section>
+
+  <!-- −3 Born2beroot -->
+  <section class="level" id="born2beroot" aria-labelledby="h-b2br">
+    <header>
+      <p class="depth"><span class="n" aria-hidden="true">−3</span><span class="what">The machine</span></p>
+      <h2 id="h-b2br">Born2beroot</h2>
+    </header>
+    <div>
+      <p class="intro">A Debian server built by hand in a virtual machine. No graphical interface, everything done from the command line, and locked down from the first boot.</p>
+      <dl class="facts">
+        <div><dt>Encrypted disk</dt><dd>LVM volumes inside a LUKS-encrypted partition, so the data is unreadable without the passphrase.</dd></div>
+        <div><dt>SSH done carefully</dt><dd>OpenSSH listens on port 4242 only, and logging in as root is disabled. I tested it by connecting from another machine with a freshly created account.</dd></div>
+        <div><dt>Firewall rules</dt><dd>UFW denies all incoming traffic by default, allows outgoing traffic, and opens only port 4242.</dd></div>
+        <div><dt>Password rules</dt><dd>Set with PAM pwquality and login.defs: at least 10 characters with an upper case letter, a lower case letter and a digit, no more than 3 repeated characters, never the username, and 7 characters different from the old one, for root too. Passwords expire after 30 days.</dd></div>
+        <div><dt>sudo, logged</dt><dd>Three tries, a custom error message, a TTY required, a restricted path, and the input and output of every sudo command logged to <code>/var/log/sudo</code>.</dd></div>
+        <div><dt>Run from the command line</dt><dd>Users and groups with <code>adduser</code>, <code>usermod</code> and <code>groupadd</code>, the hostname with <code>hostnamectl</code>, services with <code>systemctl</code>, open ports with <code>ss</code> and <code>lsof</code>.</dd></div>
+        <div><dt>A Bash monitoring script</dt><dd><code>monitoring.sh</code> reads <code>/proc</code>, <code>free</code>, <code>df</code>, <code>vmstat</code>, <code>ss</code> and <code>journalctl</code>, then broadcasts CPU, memory, disk, load, network, LVM and sudo stats to every terminal every ten minutes through cron.</dd></div>
+        <div><dt>Bonus: a web server</dt><dd>A WordPress site served by lighttpd with PHP and MariaDB, set up by hand on the same machine.</dd></div>
+      </dl>
+      <a class="repo" data-link="born2beroot" href="https://github.com/mohammedabid2000/Born2beroot">See Born2beroot on GitHub</a>
+    </div>
+    <figure>
+      <div class="disk" id="disk" role="img" aria-label="Disk layout: a small unencrypted boot partition, then a LUKS-encrypted partition holding LVM volumes for root, swap and home.">
+        <div class="bar">
+          <div class="seg boot"><span>/boot<small>plain</small></span></div>
+          <div class="luks">
+            <div class="seg" style="--w: 48"><span>root<small>LVM</small></span></div>
+            <div class="seg" style="--w: 16"><span>swap<small>LVM</small></span></div>
+            <div class="seg" style="--w: 36"><span>home<small>LVM</small></span></div>
+          </div>
+        </div>
+        <div class="labels"><span>sda1</span><span>sda5, encrypted with LUKS</span></div>
+      </div>
+      <figcaption>The partition layout. Everything except /boot sits behind encryption.</figcaption>
+    </figure>
+  </section>
+
+  <!-- Bedrock -->
+  <div class="bedrock-zone">
+  <section class="level" id="bedrock" aria-labelledby="h-me">
+    <header>
+      <p class="depth"><span class="n" aria-hidden="true">∞</span><span class="what">Bedrock</span></p>
+      <h2 id="h-me">That's the bottom. Here's me.</h2>
+    </header>
+    <div class="bio">
+      <p>I'm Abid Mohammed, a computer science engineering student at 1337 in Benguerir, where every project is reviewed and defended in front of other students.</p>
+      <p>Before 1337, I studied mathematics and computer science at Sidi Mohamed Ben Abdellah University in Fes. I like the parts of software most people never see: the network rules, the startup order, the log line that explains why something broke at 3 a.m.</p>
+      <p>Also at 1337: NetPractice (TCP/IP addressing and routing), Webserv (an HTTP server in C++), ft_irc (an IRC server in C++) and minishell (a Unix shell in C).</p>
+      <p>I'm looking for a DevOps or cloud internship or junior role. I can start right away, and I'm open to relocating or working remotely. I speak Arabic natively, English at a professional level and French at an intermediate level.</p>
+      <div class="actions">
+        <a class="btn primary" data-link="email" href="mailto:med039abid@gmail.com">Email me</a>
+        <a class="btn ghost" data-link="github" href="https://github.com/mohammedabid2000">GitHub</a>
+        <a class="btn ghost" data-link="linkedin" href="https://www.linkedin.com/in/mohammed-abid-devops">LinkedIn</a>
+      </div>
+    </div>
+    <div>
+      <dl class="stack" aria-label="Skills by layer">
+        <div><dt>Platform</dt><dd>GitHub Actions, Trivy, Nginx (reverse proxy, TLS), ModSecurity with OWASP CRS, ELK (Filebeat, Logstash, Elasticsearch, Kibana), Prometheus, Grafana</dd></div>
+        <div><dt>Containers</dt><dd>Docker, Docker Compose, Docker networks, volumes and secrets, PostgreSQL, MariaDB, Redis, WordPress with PHP-FPM</dd></div>
+        <div><dt>Machine</dt><dd>Linux system administration (Debian), Bash scripting, the Linux command line, LVM, LUKS, cron</dd></div>
+        <div><dt>Hardening</dt><dd>SSH setup and hardening, UFW firewall rules, password and sudo policies, least-privilege accounts</dd></div>
+        <div><dt>Code</dt><dd>Bash, Python (fundamentals), C, C++, Git, YAML, Make</dd></div>
+        <div><dt>Learning now</dt><dd>Cloud platforms, Kubernetes, Terraform, HashiCorp Vault, MLOps</dd></div>
+      </dl>
+    </div>
+  </section>
+  <footer>Built by hand and served by Nginx.</footer>
+  </div>
+</main>
+
+<script>
+/* ============================================================
+   EDIT THESE: your links. Everything on the page uses them.
+   ============================================================ */
+const ME = {
+  email:       "med039abid@gmail.com",
+  github:      "https://github.com/mohammedabid2000",
+  linkedin:    "https://www.linkedin.com/in/mohammed-abid-devops",
+  syncspace:   "https://github.com/mohammedabid2000/SyncSpace",
+  inception:   "https://github.com/mohammedabid2000/Inception",
+  born2beroot: "https://github.com/mohammedabid2000/Born2beroot"
+};
+
+document.querySelectorAll("[data-link]").forEach(a => {
+  const key = a.dataset.link, val = ME[key];
+  if (!val) return;
+  a.href = key === "email" ? "mailto:" + val : val;
+  if (key !== "email") { a.target = "_blank"; a.rel = "noopener"; }
+});
+
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- Hero tunnel: a 3D corridor of frames you fly through ---------- */
+(() => {
+  const canvas = document.getElementById("tunnel");
+  const ctx = canvas.getContext("2d");
+  const hero = document.querySelector(".hero");
+  // Every frame you pass gets the next keyword, so the whole list cycles through.
+  const labels = [
+    "ci/cd pipeline", "git push", "github actions", "jenkinsfile", "build", "unit tests", "trivy scan",
+    "docker build", "container registry", "docker compose", "kubernetes", "pod", "helm chart", "argo cd",
+    "gitops", "terraform plan", "terraform apply", "ansible playbook", "infrastructure as code",
+    "aws ec2", "s3 bucket", "load balancer", "dns", "nginx :443", "reverse proxy", "tls 1.3", "waf",
+    "rate limiting", "healthcheck", "rolling deploy", "blue/green", "rollback", "prometheus", "grafana",
+    "alertmanager", "elk stack", "logstash", "kibana", "observability", "sre", "uptime 99.9%",
+    "vault secrets", "least privilege", "ssh :4242", "ufw allow 4242", "iptables", "fail2ban",
+    "systemd", "cron */10", "bash script", "linux kernel", "debian", "lvm", "luks", "/dev/sda"
+  ];
+  const N = 22, GAP = 1, NEAR = 0.42, FAR = NEAR + N * GAP;
+  const kinds = ["plain", "hot", "plain", "cool", "plain", "plain"];
+  let next = 0, travel = 0, boost = 0, running = true, last = performance.now();
+  let W = 0, H = 0, dpr = 1, K = 1, hh = 1;
+  const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
+
+  const frames = Array.from({ length: N }, (_, i) => ({
+    z: NEAR + i * GAP, label: labels[next++ % labels.length], kind: kinds[i % kinds.length]
+  }));
+  const spawn = z => ({ z, u: Math.random() * 4, hot: Math.random() < 0.55, v: 1.4 + Math.random() * 2 });
+  const packets = Array.from({ length: 44 }, () => spawn(NEAR + Math.random() * (FAR - NEAR)));
+
+  // the corridor bends gently, like a cable run through a data centre
+  const bend = zw => ({
+    x: Math.sin(zw * 0.16) * 0.55 + Math.sin(zw * 0.071 + 1.3) * 0.4,
+    y: Math.sin(zw * 0.11 + 0.6) * 0.28
+  });
+  const fog = z => Math.pow(Math.max(0, 1 - z / FAR), 1.5) * Math.min(1, (z - NEAR) / 0.6);
+
+  function resize() {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    W = canvas.clientWidth; H = canvas.clientHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    K = W * 0.46;                 // a frame at depth 1 spans 92% of the width
+    hh = (H / W) * 0.98;          // frames keep the screen's shape
+    if (reduceMotion) draw();
+  }
+
+  // world point -> screen point, with the camera following the bend and the pointer
+  function centre(z) {
+    const here = bend(travel), there = bend(travel + z);
+    return { x: there.x - here.x - pointer.x * 0.38, y: there.y - here.y - pointer.y * 0.26 };
+  }
+  function project(x, y, z) { return [x / z * K, y / z * K]; }
+  function corners(z) {
+    const c = centre(z);
+    return [[c.x - 1, c.y - hh], [c.x + 1, c.y - hh], [c.x + 1, c.y + hh], [c.x - 1, c.y + hh]].map(p => project(p[0], p[1], z));
+  }
+  function edgePoint(z, u) {
+    const c = centre(z), side = Math.floor(u) % 4, t = u - Math.floor(u);
+    const p = side === 0 ? [-1 + 2 * t, -hh] : side === 1 ? [1, -hh + 2 * hh * t]
+            : side === 2 ? [1 - 2 * t, hh] : [-1, hh - 2 * hh * t];
+    return project(c.x + p[0], c.y + p[1], z);
+  }
+  const colour = (kind, a) => kind === "hot" ? `rgba(245,147,74,${a})` : kind === "cool" ? `rgba(120,165,235,${a})` : `rgba(243,236,227,${a})`;
+
+  function draw() {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    const roll = (bend(travel + 3).x - bend(travel).x) * 0.22 + pointer.x * 0.035;
+    ctx.translate(W / 2, H * 0.38);
+    ctx.rotate(roll);
+
+    // light at the end of the tunnel
+    const end = centre(FAR * 0.8), [ex, ey] = project(end.x, end.y, FAR * 0.8);
+    const g = ctx.createRadialGradient(ex, ey, 0, ex, ey, W * 0.22);
+    g.addColorStop(0, "rgba(255,160,90,.42)"); g.addColorStop(0.4, "rgba(61,111,192,.16)"); g.addColorStop(1, "rgba(61,111,192,0)");
+    ctx.fillStyle = g; ctx.fillRect(-W, -H, W * 2, H * 2);
+
+    const sorted = [...frames].sort((a, b) => b.z - a.z);   // far to near
+    // rails: corners and floor lines joining each frame to the one behind it
+    for (let i = 0; i < sorted.length - 1; i++) {
+      const far = sorted[i], near = sorted[i + 1];
+      const a = fog(far.z);
+      if (a < 0.01) continue;
+      const cf = corners(far.z), cn = corners(near.z);
+      ctx.lineWidth = Math.min(2.4, 1.2 / near.z + 0.3);
+      ctx.strokeStyle = `rgba(130,175,240,${0.46 * a})`;
+      ctx.beginPath();
+      for (let k = 0; k < 4; k++) { ctx.moveTo(cf[k][0], cf[k][1]); ctx.lineTo(cn[k][0], cn[k][1]); }
+      ctx.stroke();
+      ctx.lineWidth = Math.min(1.6, 0.8 / near.z + 0.2);
+      ctx.strokeStyle = `rgba(130,175,240,${0.2 * a})`;
+      ctx.beginPath();
+      for (const u of [2.2, 2.4, 2.6, 2.8]) {          // floor grid
+        const p = edgePoint(far.z, u), q = edgePoint(near.z, u);
+        ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]);
+      }
+      ctx.stroke();
+    }
+
+    // packets of light streaming along the walls toward you
+    for (const p of packets) {
+      const a = fog(p.z) * Math.min(1, (p.z - NEAR) / 1.4);   // fade out before they reach the text
+      if (a < 0.02) continue;
+      const head = edgePoint(p.z, p.u), tail = edgePoint(p.z + Math.min(0.6, p.z * 0.3), p.u);
+      ctx.lineCap = "round";
+      ctx.strokeStyle = p.hot ? `rgba(245,147,74,${0.9 * a})` : `rgba(150,190,245,${0.85 * a})`;
+      ctx.lineWidth = Math.min(5, 1.6 / p.z + 0.4);
+      ctx.beginPath(); ctx.moveTo(tail[0], tail[1]); ctx.lineTo(head[0], head[1]); ctx.stroke();
+    }
+
+    // the frames themselves, with a soft glow on the coloured ones
+    for (const f of sorted) {
+      const a = fog(f.z);
+      if (a < 0.01) continue;
+      const c = corners(f.z);
+      const lw = Math.min(3.4, 1.5 / f.z + 0.4);
+      const path = () => { ctx.beginPath(); ctx.moveTo(c[0][0], c[0][1]); for (let k = 1; k < 4; k++) ctx.lineTo(c[k][0], c[k][1]); ctx.closePath(); };
+      if (f.kind !== "plain") {
+        path(); ctx.lineWidth = lw * 6; ctx.strokeStyle = colour(f.kind, 0.13 * a); ctx.stroke();
+      }
+      path(); ctx.lineWidth = lw; ctx.strokeStyle = colour(f.kind, (f.kind === "plain" ? 0.5 : 0.95) * a); ctx.stroke();
+      const size = Math.min(26, 13 / f.z + 3);
+      if (size >= 9 && a > 0.12) {
+        ctx.font = `${size}px "Atkinson Hyperlegible Next Variable", system-ui, sans-serif`;
+        ctx.fillStyle = f.kind === "plain" ? `rgba(200,210,228,${0.85 * a})` : colour(f.kind, 0.95 * a);
+        ctx.fillText(f.label, c[0][0] + size * 0.7, c[0][1] + size * 1.5);
+      }
+    }
+  }
+
+  function tick(now) {
+    if (!running) return;
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    const speed = 1.15 + boost * 6;               // world units per second
+    boost *= Math.pow(0.05, dt);
+    pointer.x += (pointer.tx - pointer.x) * Math.min(1, dt * 2.5);
+    pointer.y += (pointer.ty - pointer.y) * Math.min(1, dt * 2.5);
+    travel += speed * dt;
+    for (const f of frames) {
+      f.z -= speed * dt;
+      if (f.z < NEAR) { f.z += N * GAP; f.label = labels[next++ % labels.length]; }
+    }
+    for (const p of packets) {
+      p.z -= (speed + p.v) * dt;
+      if (p.z < NEAR) Object.assign(p, spawn(FAR - Math.random() * 3));
+    }
+    draw();
+    requestAnimationFrame(tick);
+  }
+
+  hero.addEventListener("pointerdown", e => { if (!e.target.closest("a, button")) boost = Math.min(2.2, boost + 1.1); });
+  addEventListener("pointermove", e => {
+    pointer.tx = (e.clientX / innerWidth - 0.5) * 2;
+    pointer.ty = (e.clientY / innerHeight - 0.5) * 2;
+  }, { passive: true });
+  let lastY = scrollY;
+  addEventListener("scroll", () => { boost = Math.min(1.4, boost + Math.abs(scrollY - lastY) * 0.003); lastY = scrollY; }, { passive: true });
+
+  new ResizeObserver(resize).observe(canvas);
+  resize();
+  if (reduceMotion) { travel = 2; draw(); document.fonts && document.fonts.ready.then(draw); return; }
+  const io = new IntersectionObserver(([e]) => {
+    const was = running; running = e.isIntersecting && !document.hidden;
+    if (running && !was) { last = performance.now(); requestAnimationFrame(tick); }
+  });
+  io.observe(canvas);
+  document.addEventListener("visibilitychange", () => {
+    const was = running; running = !document.hidden && canvas.getBoundingClientRect().bottom > 0;
+    if (running && !was) { last = performance.now(); requestAnimationFrame(tick); }
+  });
+  requestAnimationFrame(tick);
+})();
+
+/* ---------- Scroll: name compresses, background sinks, rail tracks depth ---------- */
+(() => {
+  const name = document.getElementById("name");
+  const hero = document.querySelector(".hero");
+  const marker = document.querySelector(".rail .marker");
+  const railList = document.querySelector(".rail ol");
+  const bar = document.querySelector(".progress");
+  const root = document.documentElement;
+  let ticking = false;
+
+  function update() {
+    ticking = false;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const q = max > 0 ? Math.min(1, scrollY / max) : 0;
+    // the orange glow starts as a sunset at the top right and sinks to a warm core at the bottom
+    root.style.setProperty("--sun-x", (80 - 52 * q) + "%");
+    root.style.setProperty("--sun-y", (6 + 98 * q) + "%");
+    root.style.setProperty("--sun-a", (0.55 - 0.25 * Math.sin(Math.PI * q)).toFixed(3));
+    bar.style.transform = `scaleX(${q})`;
+    if (railList && marker) marker.style.transform = `translateY(${q * (railList.offsetHeight - 10)}px)`;
+    if (!reduceMotion) {
+      const p = Math.min(1, scrollY / (hero.offsetHeight * 0.75));
+      name.style.fontWeight = Math.round(500 + 300 * p);
+    }
+  }
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener("resize", update);
+  update();
+
+  const links = [...document.querySelectorAll(".rail a")];
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const id = "#" + e.target.id;
+      links.forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === id ? "true" : "false"));
+    });
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  ["top", "syncspace", "inception", "born2beroot", "bedrock"].forEach(id => io.observe(document.getElementById(id)));
+})();
+
+/* ---------- Disk fills in when you reach the machine ---------- */
+(() => {
+  const disk = document.getElementById("disk");
+  if (reduceMotion) { disk.classList.add("on"); return; }
+  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { disk.classList.add("on"); o.disconnect(); } },
+    { threshold: 0.6 }).observe(disk);
+})();
+
+/* ---------- Respect reduced motion in the diagrams ---------- */
+if (reduceMotion) document.querySelectorAll("svg.diagram").forEach(s => s.pauseAnimations && s.pauseAnimations());
+</script>
+</body>
+</html>
