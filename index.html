@@ -473,6 +473,7 @@ const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
     "systemd", "cron */10", "bash script", "linux kernel", "debian", "lvm", "luks", "/dev/sda"
   ];
   const N = 22, GAP = 1, NEAR = 0.42, FAR = NEAR + N * GAP;
+  const LOOK_X = 0.62, LOOK_Y = 0.48;   // how far the mouse turns your view: raise for more, lower for less
   const kinds = ["plain", "hot", "plain", "cool", "plain", "plain"];
   let next = 0, travel = 0, boost = 0, running = true, last = performance.now();
   let W = 0, H = 0, dpr = 1, K = 1, hh = 1;
@@ -503,7 +504,7 @@ const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   // world point -> screen point, with the camera following the bend and the pointer
   function centre(z) {
     const here = bend(travel), there = bend(travel + z);
-    return { x: there.x - here.x - pointer.x * 0.38, y: there.y - here.y - pointer.y * 0.26 };
+    return { x: there.x - here.x - pointer.x * LOOK_X, y: there.y - here.y - pointer.y * LOOK_Y };
   }
   function project(x, y, z) { return [x / z * K, y / z * K]; }
   function corners(z) {
@@ -521,7 +522,7 @@ const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   function draw() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
-    const roll = (bend(travel + 3).x - bend(travel).x) * 0.22 + pointer.x * 0.035;
+    const roll = (bend(travel + 3).x - bend(travel).x) * 0.22 + pointer.x * 0.06;
     ctx.translate(W / 2, H * 0.38);
     ctx.rotate(roll);
 
@@ -589,8 +590,8 @@ const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     const speed = 1.15 + boost * 6;               // world units per second
     boost *= Math.pow(0.05, dt);
-    pointer.x += (pointer.tx - pointer.x) * Math.min(1, dt * 2.5);
-    pointer.y += (pointer.ty - pointer.y) * Math.min(1, dt * 2.5);
+    pointer.x += (pointer.tx - pointer.x) * Math.min(1, dt * 4.5);
+    pointer.y += (pointer.ty - pointer.y) * Math.min(1, dt * 4.5);
     travel += speed * dt;
     for (const f of frames) {
       f.z -= speed * dt;
